@@ -47,8 +47,65 @@ ll iterating_over_subsets(vector<int> &v,int n, ll s){
   return cnt;
 }
 
+bool even_odd(int x){
+   if(x&1==0) return 1; //even
+   else return 0; // odd
+}
 
+bool poweroftwo(int x){
+   if(x&(x-1)==0)return 1; // power of two
+   return 0; // not power of two
+}
 
+bool check_kthbit(int x,int k){
+  return x&(1<<k);
+}
+
+int toggle_kthbit(int x, int k){
+   int y = x^(1<<k);
+   return y;
+}
+
+int set_kthbit(int x, int k){
+   int y = x|(1<<k);
+   return y;
+}
+int unset_kthbit(int x,int k){
+  int y = x & ~(1<<k);
+  return y;
+}
+
+int mod_2_to_k(int x,int k){
+   return x&((1<<k)-1); // faster than %
+}
+
+void swap(int x,int y){
+  x = x^y;
+  y = x^y;
+  x = x^y;
+}
+
+/* Property : 
+ if number of set bits in X is a
+    number of set bits in Y is b
+    number of set bits in X^Y is c
+    then c is even if a+b is even
+    c is odd if a+b is odd
+*/
+
+void toggle_between_ab(int a,int b,int x){
+    x = a^b^x; // if x is a then it will be changed to b and vice versa 
+}
+
+/* Property : 
+   X+Y = (X^Y)+2(X&Y)
+   X+Y = (X|Y) + (X&Y)
+*/
+
+int numofsetbits(int x){
+  int ans = __builtin_popcount(x);
+  return ans;
+}
 void solve(){
     int x = 58 , k = 3;
     vector<int> v = {1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20};
